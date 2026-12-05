@@ -63,7 +63,7 @@ LUA
 generar() {
     local fuente=$1 idioma=$2 titulo=$3 salida=$4
     # Self-contained HTML: stylesheet and icon embedded, no references to local files.
-    pandoc "$fuente" --from gfm --to html5 --standalone --embed-resources \
+    pandoc "$fuente" --from gfm+implicit_figures --to html5 --standalone --embed-resources \
         --lua-filter "$TEMPORAL/enlaces.lua" \
         --css docs/manual.css \
         --include-before-body "$TEMPORAL/portada.html" \

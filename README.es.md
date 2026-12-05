@@ -3,7 +3,7 @@
 <h1 align="center">Vigía</h1>
 <p align="center"><b>Escribí Markdown en forma visual. Miralo como en GitHub.</b></p>
 
-Gabriel Castiglia · 5 de diciembre de 2026 · versión 3.6.3 · GPL-2.0-only
+Gabriel Castiglia · 5 de diciembre de 2026 · versión 3.6.4 · GPL-2.0-only
 
 Hasta la versión 2.2.1 se llamaba Gryphmark: al instalar Vigía se quita, y su configuración, sus instancias
 dedicadas y sus borradores de recuperación pasan solos la primera vez que Vigía arranca.
@@ -49,7 +49,7 @@ pudo verificar…»). Abre Configuración del Sistema → Privacidad y seguridad
 versión puedes comprobar la descarga antes:
 
 ```
-shasum -a 256 Vigia-3.2.0.pkg
+shasum -a 256 Vigia-3.6.4.pkg
 ```
 
 Vigía puede abrir archivos Markdown desde el Finder (clic derecho → Abrir con → Vigía) sin quitárselos a
@@ -112,7 +112,7 @@ papelera y, si quieres borrar también la configuración, ejecuta `defaults dele
   recientes en el panel, o el menú ⋯ del panel.
 - Actualizaciones que se instalan solas: Ayuda → Buscar actualizaciones, y un chequeo diario. Si hay una versión más
   nueva, una sola pregunta: Actualizar ahora, Ver novedades o Más tarde. El paquete se descarga y se compara con el
-  `SHA256SUMS.txt` de la versión (si no coincide se borra sin abrirlo), y la app que trae tiene que tener el mismo
+  `SHA256SUMS.txt` de la versión y con la firma del autor (el `.pkg.sig` del paquete, o `release.sig` en una versión anterior) (si no coincide se borra sin abrirlo), y la app que trae tiene que tener el mismo
   identificador, la versión anunciada y la misma firma; Vigía se cierra como cuando lo cierras tú (pregunta por
   los cambios sin guardar), la app nueva ocupa el lugar de la vieja y se abre. Las instancias dedicadas toman la
   versión nueva cuando se abre la app principal. Una copia que no es `/Applications/Vigia.app` recibe la página
@@ -192,6 +192,8 @@ papelera y, si quieres borrar también la configuración, ejecuta `defaults dele
 ![El panel del botón de disposición](docs/img/layouts-es.png)
 
 ![La vista GitHub, oscura](docs/img/github-es.png)
+
+![El tema](docs/img/theme-es.png)
 
 ## Seguridad
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.6.4 — 2026-12-05
+
+- **Updates check the author's signature**, as the Windows versions do since 30-nov-2026: the package's own
+  `Vigia-<version>.pkg.sig` over its bytes, or, in a release made before it existed, `release.sig` over its
+  `SHA256SUMS.txt`; a release with neither is not installed. Before, the package was checked only against its
+  checksum list and the app inside it against this app's code signature, and when this user cannot replace the app
+  the package went to Installer with the checksum alone.
+- The manual's pictures are numbered figures with their caption, as in the manuals of Vigía for Windows 3.6.2, and
+  they were taken again with this version (the Spanish sample in tú, the folders of the Files panel as rows). The
+  English and Spanish manuals show the Theme window too, as the Japanese one did.
+
 ## 3.6.3 — 2026-12-05
 
 - **An exported HTML page with formulas no longer needs the network:** KaTeX's style sheet goes into the page with

@@ -89,4 +89,13 @@ th { background: var(--fondo-codigo); }
 td code { overflow-wrap: anywhere; }
 
 /* Forja: the screenshots fit the page width, with a light frame. */
-p > img { max-width: 100%; border: 1px solid var(--linea); border-radius: 6px; }
+p > img, figure img { max-width: 100%; border: 1px solid var(--linea); border-radius: 6px; }
+
+/* Each picture is a numbered figure with its caption, as in the manuals of Vigía for Windows 3.6.2. */
+figure { margin: 1em 0; break-inside: avoid; }
+body { counter-reset: fig; }
+figure { counter-increment: fig; }
+figcaption { font-size: 0.9em; color: #555; margin-top: 4px; }
+figcaption::before { content: "Figure " counter(fig) ".  "; font-weight: 600; }
+html[lang=es] figcaption::before { content: "Figura " counter(fig) ".  "; }
+html[lang=ja] figcaption::before { content: "図 " counter(fig) "　"; }

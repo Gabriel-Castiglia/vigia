@@ -3,7 +3,7 @@
 <h1 align="center">Vigía</h1>
 <p align="center"><b>Write Markdown visually. See it like GitHub.</b></p>
 
-Gabriel Castiglia · December 5, 2026 · version 3.6.3 · GPL-2.0-only
+Gabriel Castiglia · December 5, 2026 · version 3.6.4 · GPL-2.0-only
 
 Until version 2.2.1 it was called Gryphmark: installing Vigía removes it, and its settings, dedicated instances
 and recovery drafts come over the first time Vigía starts.
@@ -49,7 +49,7 @@ could not verify…"). Open System Settings → Privacy & Security, scroll to th
 check the download first:
 
 ```
-shasum -a 256 Vigia-3.2.0.pkg
+shasum -a 256 Vigia-3.6.4.pkg
 ```
 
 Vigía can open Markdown files from the Finder (right-click → Open With → Vigía) without taking them over
@@ -105,7 +105,7 @@ and, to remove the settings too, run `defaults delete io.github.gabriel-castigli
   Panel, or the panel's ⋯ menu.
 - Updates that install themselves: Help → Check for updates, and a check once a day. When there is a newer
   version, one question: Update now, What's new or Later. The package is downloaded and checked against the
-  release's `SHA256SUMS.txt` (a file that does not match is deleted and never opened), and the app inside it for
+  release's `SHA256SUMS.txt` and the author's signature (the package's own `.pkg.sig`, or `release.sig` in an older release) (a file that does not match is deleted and never opened), and the app inside it for
   the same identifier, the announced version and the same signature; Vigía quits as when you quit it (it asks
   about unsaved changes), the new app takes the place of the old one and opens. The dedicated instances take the
   new version when the main app opens. A copy that is not `/Applications/Vigia.app` is offered the download
@@ -182,6 +182,8 @@ and, to remove the settings too, run `defaults delete io.github.gabriel-castigli
 ![The panel of the layout button](docs/img/layouts-en.png)
 
 ![The GitHub view, dark](docs/img/github-en.png)
+
+![The theme](docs/img/theme-en.png)
 
 ## Safety
 

@@ -3,7 +3,7 @@
 <h1 align="center">Vigía</h1>
 <p align="center"><b>Markdown をビジュアルに書いて、GitHub と同じ見た目で確認。</b></p>
 
-Gabriel Castiglia · 2026年12月5日 · バージョン 3.6.3 · GPL-2.0-only
+Gabriel Castiglia · 2026年12月5日 · バージョン 3.6.4 · GPL-2.0-only
 
 [English](README.md) · [Español](README.es.md) · 日本語
 
@@ -44,7 +44,7 @@ AI アシスタントなどほかのプログラムが開いているファイ�
 先に確かめられます:
 
 ```
-shasum -a 256 Vigia-3.2.0.pkg
+shasum -a 256 Vigia-3.6.4.pkg
 ```
 
 Finder から Markdown ファイルを Vigía で開けます（右クリック → このアプリケーションで開く → Vigía）。今そのファイルを
@@ -148,7 +148,7 @@ Finder から Markdown ファイルを Vigía で開けます（右クリック 
 ## 安全性
 
 文書内のリンクで開くのは、Web ページ、メール、ほかの Markdown ファイル、画像、PDF だけです。それ以外のファイルへの
-リンクは、実行せずに Finder で表示します。文書のスクリプトは動きません。自動更新は、リリースの `SHA256SUMS.txt` と
+リンクは、実行せずに Finder で表示します。文書のスクリプトは動きません。自動更新は、リリースの `SHA256SUMS.txt` と作者の署名（パッケージ自身の `.pkg.sig`、古いリリースでは `release.sig`）で
 照合し、同じ識別子と署名のアプリだけをインストールします。
 
 ビルドの手順とプロジェクトの構成は、[英語の README](README.md) を参照してください。
