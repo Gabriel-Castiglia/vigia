@@ -1011,6 +1011,11 @@ enum SelfTest {
         let embedded = html.components(separatedBy: "data:image/png;base64,").count - 1
         check("export: the pictures of this Mac are inside the page, a missing one keeps its address",
               embedded == 5 && html.contains("nothing.png"), "\(embedded) embedded")
+        // formulas need no network either: KaTeX's sheet goes in with its twenty fonts, none left as a file address
+        let katex = EditorWeb.webFolder.flatMap { try? katexCSSInline($0.appendingPathComponent("lib")) } ?? ""
+        check("export: KaTeX's style sheet carries its fonts inside the page",
+              katex.components(separatedBy: "url(data:font/woff2;base64,").count - 1 == 20 && !katex.contains("url(fonts/"),
+              "\(katex.count)")
         d.setMode("visual")
 
         // the tree's file operations

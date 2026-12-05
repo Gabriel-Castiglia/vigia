@@ -693,10 +693,11 @@ final class DocWindow: NSWindowController, NSWindowDelegate {
         pendingExport = nil
         let dark = (m["theme"] as? String) == "dark"
         let math = (m["math"] as? Bool) ?? false
-        let css: String, hl: String
+        let css: String, hl: String, katex: String
         do {
             css = try String(contentsOf: lib.appendingPathComponent(dark ? "github-markdown-dark.css" : "github-markdown-light.css"), encoding: .utf8)
             hl = try String(contentsOf: lib.appendingPathComponent(dark ? "hljs-dark.css" : "hljs-light.css"), encoding: .utf8)
+            katex = math ? try katexCSSInline(lib) : ""
         } catch {
             // A damaged install: said, not left as a page without styles (as Vigía for Windows 3.6.0).
             alert(L("ErrSave", error.localizedDescription))
@@ -713,8 +714,8 @@ final class DocWindow: NSWindowController, NSWindowDelegate {
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <meta name="generator" content="Vigía \(appVersion)">
             <title>\(title)</title>
-            \(math ? "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/katex@\(katexVersion)/dist/katex.min.css\">" : "")
             <style>
+            \(katex)
             \(css)
             \(hl)
             body { margin: 0; background: \(dark ? "#0d1117" : "#ffffff"); }
@@ -798,8 +799,21 @@ final class DocWindow: NSWindowController, NSWindowDelegate {
     }
 }
 
-/// The KaTeX of the web bundle (see _npm/package.json), for the stylesheet of exported pages.
-let katexVersion = "0.19.1"
+/// KaTeX's style sheet with its fonts written into it as data: addresses, so an exported page with formulas shows them
+/// without a network connection too (it used to load the sheet from a CDN; as Vigía for Windows 3.6.1). Only the WOFF2
+/// file of each font is kept, the format every current browser reads. Throws if the sheet or a font is missing.
+func katexCSSInline(_ lib: URL) throws -> String {
+    let css = try String(contentsOf: lib.appendingPathComponent("katex.min.css"), encoding: .utf8)
+    let pattern = try NSRegularExpression(pattern: #"url\(fonts/([\w-]+)\.woff2\) format\("woff2"\)(,url\(fonts/[^)]+\) format\("[^"]+"\))*"#)
+    var out = "", last = css.startIndex
+    for m in pattern.matches(in: css, range: NSRange(css.startIndex..., in: css)) {
+        guard let whole = Range(m.range, in: css), let name = Range(m.range(at: 1), in: css) else { continue }
+        let font = try Data(contentsOf: lib.appendingPathComponent("fonts").appendingPathComponent(String(css[name]) + ".woff2"))
+        out += css[last..<whole.lowerBound] + "url(data:font/woff2;base64," + font.base64EncodedString() + ") format(\"woff2\")"
+        last = whole.upperBound
+    }
+    return out + css[last...]
+}
 
 /// Watches a file and its folder; `changed` runs on the main queue, at most every 80 ms.
 final class FileWatcher {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.6.3 — 2026-12-05
+
+- **An exported HTML page with formulas no longer needs the network:** KaTeX's style sheet goes into the page with
+  its fonts, as the pictures already did. It was loaded from a CDN, so the formulas showed unstyled offline (as Vigía
+  3.6.1 for Windows).
+
 ## 3.6.2 — 2026-11-28
 
 - **The folders of the Files panel are rows of the tree, as on Windows**: the same size as the folders under them,
